@@ -43,7 +43,7 @@ chart_vib = st.line_chart()
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 if "state" not in st.session_state:
-    # Lazy-load artifacts and simulator once
+    # Load artifacts and simulator 
     mean = np.load(Path(load_dir) / "scaler_mean.npy")
     std = np.load(Path(load_dir) / "scaler_std.npy")
     detector = AnomalyDetector.load(Path(load_dir) / "detector.json")
@@ -67,7 +67,7 @@ if "state" not in st.session_state:
 state = st.session_state.state
 state["detector"].alpha = alpha
 
-# Single step per rerun to avoid tight loops
+# Single step per rerun to avoid overly tight loops lol
 s = state["sim"].step()
 state["buf"].append(s)
 state["curr"].append(s["current"])
